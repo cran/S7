@@ -13,6 +13,19 @@ test_that("property retrieval retrieves the properties that exist & errors other
   })
 })
 
+test_that("properties can be read and set on S7 objects with the S4 bit set", {
+  Foo := new_class(properties = list(bar = class_numeric))
+  x <- asS4(Foo(bar = 1))
+
+  expect_identical(prop(x, "bar"), 1)
+  prop(x, "bar") <- 2
+  expect_identical(prop(x, "bar"), 2)
+
+  WithS3Class := new_class(properties = list(.S3Class = class_character))
+  x <- asS4(WithS3Class(.S3Class = "value"))
+  expect_identical(prop(x, ".S3Class"), "value")
+})
+
 test_that("S7 functions expose their registered S4 data slot", {
   generic := new_generic("x")
   method(generic, class_integer) <- function(x) x
@@ -812,9 +825,14 @@ test_that("custom getters don't evaulate call objects", {
 
 
 test_that("custom setters don't evaulate call objects", {
+  set_call <- function(self, value) {
+    self@call <- value
+    self
+  }
   Call := new_class(
     class_call,
     properties = list(
+      call = new_property(class_call, setter = set_call),
       name = new_property(
         getter = function(self) {
           stopifnot(is.call(self))
@@ -843,11 +861,15 @@ test_that("custom setters don't evaulate call objects", {
       )
     ),
     constructor = function(name, ...) {
-      new_object(as.call(c(as.name(name), ...)))
+      cl <- as.call(c(as.name(name), ...))
+      new_object(cl, call = cl)
     }
   )
 
   cl <- Call("stop", "boom")
+  expect_identical(cl@call, quote(stop("boom")))
+  cl <- set_props(cl, call = quote(f(x)))
+  expect_identical(cl@call, quote(f(x)))
   expect_identical(cl@name, "stop")
   expect_identical(cl@args, list("boom"))
 

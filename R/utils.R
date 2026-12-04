@@ -86,23 +86,27 @@ names2 <- function(x) {
   }
 }
 
-# Collect `...` into a named list. As a convenience, a single unnamed list is
-# spliced in so its elements become the values, making it easy to supply
+# Collect `...` into a named list. As a convenience, a single unnamed plain list
+# is spliced in so its elements become the values, making it easy to supply
 # values programmatically. All values must be named.
-collect_dots <- function(..., call = sys.call(-1)) {
+#
+# Keep `...` as the only formal so names like `call` pass through.
+# Errors use sys.call(-1L), so call this directly from the function
+# whose call should appear in the error.
+collect_dots <- function(...) {
   args <- list(...)
 
   is_single_list <- length(args) == 1L &&
     !nzchar(names2(args)) &&
-    is.list(args[[1L]])
+    is_plain_list(args[[1L]])
 
   if (is_single_list) {
     args <- args[[1L]]
     if ("" %in% names2(args)) {
-      stop2("All elements of `..1` must be named.", call = call)
+      stop2("All elements of `..1` must be named.", call = sys.call(-1L))
     }
   } else if ("" %in% names2(args)) {
-    stop2("All arguments to `...` must be named.", call = call)
+    stop2("All arguments to `...` must be named.", call = sys.call(-1L))
   }
   args
 }

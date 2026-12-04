@@ -49,9 +49,9 @@
 #' @param to An S7 class specification, passed to [as_class()].
 #' @param ... Other arguments passed to custom `convert()` methods. For
 #'   downcasting, these can be used to override existing properties or set new
-#'   ones. As a convenience, you can supply a single unnamed list instead of
-#'   individual name-value pairs, which makes it easy to override properties
-#'   programmatically.
+#'   ones. As a convenience, you can supply a plain list as a single unnamed
+#'   argument instead of individual name-value pairs, which makes it easy to
+#'   override properties programmatically.
 #' @return Either `from` coerced to class `to`, or an error if the coercion
 #'   is not possible.
 #' @seealso [convert_lazy()] for a non-strict variant that leaves `from`
@@ -257,7 +257,7 @@ convert_down <- function(from, to, user_args = list()) {
   if (!is_class(from_class)) {
     # `from` is a base or S3 object; pass it as `.data` to the constructor
     user_args$.data <- from
-    return(do.call(to, user_args))
+    return(call_constructor(to, user_args))
   }
 
   # Use `from` as a prototype/seed when constructing `to`: copy over property
@@ -279,7 +279,19 @@ convert_down <- function(from, to, user_args = list()) {
   from_prop_values <- props(from, from_prop_names)
   constructor_args <- c(from_prop_values, user_args)
 
-  do.call(to, constructor_args)
+  call_constructor(to, constructor_args)
+}
+
+call_constructor <- function(constructor, args) {
+  # Quote selectively so substitute() in the constructor sees ordinary values.
+  args <- lapply(unclass(args), function(arg) {
+    if (is.call(arg) || is.symbol(arg)) {
+      enquote(arg)
+    } else {
+      arg
+    }
+  })
+  do.call(constructor, args, envir = parent.frame())
 }
 
 s4_to_name <- function(x) {

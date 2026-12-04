@@ -688,7 +688,7 @@ parent’s arguments, so you can see every property it takes:</p>
 <span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a>class2<span class="sc">@</span>constructor</span>
 <span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a><span class="co">#&gt; function (a = NULL, b = NULL) </span></span>
 <span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a><span class="co">#&gt; S7::new_object(class1(a = a), b = b)</span></span>
-<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a><span class="co">#&gt; &lt;environment: 0x7c42404740&gt;</span></span></code></pre></div>
+<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a><span class="co">#&gt; &lt;environment: 0x760a8c8c10&gt;</span></span></code></pre></div>
 <p>Things are different when the parent lives in another package:</p>
 <div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>class2 <span class="sc">:=</span> <span class="fu">new_class</span>(foo<span class="sc">::</span>class1, <span class="at">properties =</span> <span class="fu">list</span>(<span class="at">b =</span> class_any))</span>
 <span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>class2<span class="sc">@</span>constructor</span>

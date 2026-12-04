@@ -103,6 +103,15 @@ test_that("fallback convert can convert to subclass", {
   expect_error(convert(foo, Unrelated), "Can't find method")
 })
 
+test_that("downcasts only splice plain lists of property values", {
+  Box := new_class(parent = class_integer, properties = list(x = class_any))
+  df <- data.frame(x = 2L)
+
+  expect_snapshot(convert(1L, Box, df), error = TRUE)
+  expect_identical(convert(1L, Box, as.list(df))@x, df$x)
+  expect_identical(convert(1L, Box, x = df)@x, df)
+})
+
 test_that("fallback convert accepts a single unnamed list of overrides when downcasting (#497)", {
   local_methods(convert)
   Foo := new_class(properties = list(x = class_numeric))
@@ -111,6 +120,35 @@ test_that("fallback convert accepts a single unnamed list of overrides when down
   bar <- convert(Foo(x = 1), Bar, list(x = 2, y = 3))
   expect_equal(bar@x, 2)
   expect_equal(bar@y, 3)
+})
+
+test_that("downcasts distinguish omitted overrides from supplied missing values", {
+  capture <- \(.data, x = 1L) new_object(list(x = x))
+  Box := new_class(parent = class_list, constructor = capture)
+
+  expect_identical(S7_data(convert(list(), Box, list())), list(x = 1L))
+  expect_identical(S7_data(convert(list(), Box, alist(x = ))), alist(x = ))
+})
+
+test_that("downcasts quote calls and symbols and pass ordinary values through", {
+  Parent := new_class(
+    parent = class_double,
+    properties = list(call = class_call, x = class_any)
+  )
+  label <- new_property(default = quote(deparse(substitute(x))))
+  Child := new_class(parent = Parent, properties = list(label = label))
+  values <- list(call = quote(f(x)), x = quote(x))
+  parent <- convert(1, Parent, c(values, list(.data = 2)))
+
+  expect_identical(S7_data(parent), 1)
+  expect_identical(S7_data(convert(1, Parent, .data = 2)), 1)
+  expect_identical(props(parent), values)
+  expect_identical(props(convert(parent, Child), names(values)), values)
+
+  y <- 2L
+  child <- convert(parent, Child, call = quote(g(x)), x = y)
+  expect_identical(child@call, quote(g(x)))
+  expect_identical(child@label, "2L")
 })
 
 test_that("fallback downcasts use declared ancestry and drop extra S3 classes", {
@@ -148,7 +186,7 @@ test_that("fallback convert can convert to S3 class", {
     parent = class_factor,
     properties = list(x = class_double)
   )
-  obj <- factor2(.data = 1, levels = "x", x = 1)
+  obj <- factor2(.data = 1L, levels = "x", x = 1)
   attr(obj, "S7_version") <- "user"
   obj <- convert(obj, to = class_factor)
   expect_equal(class(obj), "factor")

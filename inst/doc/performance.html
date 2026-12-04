@@ -375,9 +375,9 @@ though as this is implemented in a package there is some overhead due to
 <span id="cb2-28"><a href="#cb2-28" tabindex="-1"></a><span class="co">#&gt; # A tibble: 3 × 6</span></span>
 <span id="cb2-29"><a href="#cb2-29" tabindex="-1"></a><span class="co">#&gt;   expression      min   median `itr/sec` mem_alloc `gc/sec`</span></span>
 <span id="cb2-30"><a href="#cb2-30" tabindex="-1"></a><span class="co">#&gt;   &lt;bch:expr&gt; &lt;bch:tm&gt; &lt;bch:tm&gt;     &lt;dbl&gt; &lt;bch:byt&gt;    &lt;dbl&gt;</span></span>
-<span id="cb2-31"><a href="#cb2-31" tabindex="-1"></a><span class="co">#&gt; 1 foo_S7(x)    2.21µs   2.71µs   361659.        0B     36.2</span></span>
-<span id="cb2-32"><a href="#cb2-32" tabindex="-1"></a><span class="co">#&gt; 2 foo_S3(x)  901.99ns   1.11µs   816532.        0B     81.7</span></span>
-<span id="cb2-33"><a href="#cb2-33" tabindex="-1"></a><span class="co">#&gt; 3 foo_S4(x)    1.02µs   1.23µs   784934.        0B      0</span></span>
+<span id="cb2-31"><a href="#cb2-31" tabindex="-1"></a><span class="co">#&gt; 1 foo_S7(x)    2.09µs   2.54µs   360083.        0B     36.0</span></span>
+<span id="cb2-32"><a href="#cb2-32" tabindex="-1"></a><span class="co">#&gt; 2 foo_S3(x)  861.01ns   1.02µs   854087.        0B     85.4</span></span>
+<span id="cb2-33"><a href="#cb2-33" tabindex="-1"></a><span class="co">#&gt; 3 foo_S4(x)  943.02ns   1.19µs   753171.        0B      0</span></span>
 <span id="cb2-34"><a href="#cb2-34" tabindex="-1"></a></span>
 <span id="cb2-35"><a href="#cb2-35" tabindex="-1"></a>bar_S7 <span class="sc">:=</span> <span class="fu">new_generic</span>(<span class="fu">c</span>(<span class="st">&quot;x&quot;</span>, <span class="st">&quot;y&quot;</span>))</span>
 <span id="cb2-36"><a href="#cb2-36" tabindex="-1"></a><span class="fu">method</span>(bar_S7, <span class="fu">list</span>(Text, Number)) <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y, ...) <span class="fu">paste0</span>(x, <span class="st">&quot;-&quot;</span>, y, <span class="st">&quot;-bar&quot;</span>)</span>
@@ -391,8 +391,8 @@ though as this is implemented in a package there is some overhead due to
 <span id="cb2-44"><a href="#cb2-44" tabindex="-1"></a><span class="co">#&gt; # A tibble: 2 × 6</span></span>
 <span id="cb2-45"><a href="#cb2-45" tabindex="-1"></a><span class="co">#&gt;   expression        min   median `itr/sec` mem_alloc `gc/sec`</span></span>
 <span id="cb2-46"><a href="#cb2-46" tabindex="-1"></a><span class="co">#&gt;   &lt;bch:expr&gt;   &lt;bch:tm&gt; &lt;bch:tm&gt;     &lt;dbl&gt; &lt;bch:byt&gt;    &lt;dbl&gt;</span></span>
-<span id="cb2-47"><a href="#cb2-47" tabindex="-1"></a><span class="co">#&gt; 1 bar_S7(x, y)   4.59µs   5.45µs   182579.        0B     54.8</span></span>
-<span id="cb2-48"><a href="#cb2-48" tabindex="-1"></a><span class="co">#&gt; 2 bar_S4(x, y)   2.54µs   3.03µs   326164.        0B     65.2</span></span></code></pre></div>
+<span id="cb2-47"><a href="#cb2-47" tabindex="-1"></a><span class="co">#&gt; 1 bar_S7(x, y)   4.63µs   5.41µs   183763.        0B     55.1</span></span>
+<span id="cb2-48"><a href="#cb2-48" tabindex="-1"></a><span class="co">#&gt; 2 bar_S4(x, y)   2.58µs   2.99µs   330013.        0B     66.0</span></span></code></pre></div>
 <p>A potential optimization is caching based on the class names, but
 lookup should be fast without this.</p>
 <p>The following benchmark generates a class hierarchy of different
@@ -450,26 +450,26 @@ the overhead is basically negligible.</p>
 <span id="cb3-45"><a href="#cb3-45" tabindex="-1"></a><span class="co">#&gt; # A tibble: 20 × 8</span></span>
 <span id="cb3-46"><a href="#cb3-46" tabindex="-1"></a><span class="co">#&gt;    expression num_classes class_nchar      min   median `itr/sec` mem_alloc `gc/sec`</span></span>
 <span id="cb3-47"><a href="#cb3-47" tabindex="-1"></a><span class="co">#&gt;    &lt;bch:expr&gt;       &lt;dbl&gt;       &lt;dbl&gt; &lt;bch:tm&gt; &lt;bch:tm&gt;     &lt;dbl&gt; &lt;bch:byt&gt;    &lt;dbl&gt;</span></span>
-<span id="cb3-48"><a href="#cb3-48" tabindex="-1"></a><span class="co">#&gt;  1 best                 3          15   2.25µs   2.79µs   351992.        0B     70.4</span></span>
-<span id="cb3-49"><a href="#cb3-49" tabindex="-1"></a><span class="co">#&gt;  2 worst                3          15   2.34µs   2.79µs   354650.        0B     70.9</span></span>
-<span id="cb3-50"><a href="#cb3-50" tabindex="-1"></a><span class="co">#&gt;  3 best                 5          15   2.21µs   2.62µs   373131.        0B     74.6</span></span>
-<span id="cb3-51"><a href="#cb3-51" tabindex="-1"></a><span class="co">#&gt;  4 worst                5          15    2.3µs   2.79µs   358818.        0B     71.8</span></span>
-<span id="cb3-52"><a href="#cb3-52" tabindex="-1"></a><span class="co">#&gt;  5 best                10          15   2.17µs   2.62µs   376193.        0B     75.3</span></span>
-<span id="cb3-53"><a href="#cb3-53" tabindex="-1"></a><span class="co">#&gt;  6 worst               10          15   2.42µs   2.91µs   341407.        0B     34.1</span></span>
-<span id="cb3-54"><a href="#cb3-54" tabindex="-1"></a><span class="co">#&gt;  7 best                50          15   2.34µs   2.79µs   355180.        0B     35.5</span></span>
-<span id="cb3-55"><a href="#cb3-55" tabindex="-1"></a><span class="co">#&gt;  8 worst               50          15    3.2µs   3.81µs   262513.        0B     26.3</span></span>
-<span id="cb3-56"><a href="#cb3-56" tabindex="-1"></a><span class="co">#&gt;  9 best               100          15   2.46µs   2.99µs   330044.        0B     66.0</span></span>
-<span id="cb3-57"><a href="#cb3-57" tabindex="-1"></a><span class="co">#&gt; 10 worst              100          15    4.3µs   5.04µs   198445.        0B     39.7</span></span>
-<span id="cb3-58"><a href="#cb3-58" tabindex="-1"></a><span class="co">#&gt; 11 best                 3         100   2.34µs   2.83µs   349229.        0B     69.9</span></span>
-<span id="cb3-59"><a href="#cb3-59" tabindex="-1"></a><span class="co">#&gt; 12 worst                3         100    2.3µs   2.79µs   343238.        0B     68.7</span></span>
-<span id="cb3-60"><a href="#cb3-60" tabindex="-1"></a><span class="co">#&gt; 13 best                 5         100    2.3µs   2.75µs   344661.        0B     68.9</span></span>
-<span id="cb3-61"><a href="#cb3-61" tabindex="-1"></a><span class="co">#&gt; 14 worst                5         100   2.54µs   3.08µs   318760.        0B     31.9</span></span>
-<span id="cb3-62"><a href="#cb3-62" tabindex="-1"></a><span class="co">#&gt; 15 best                10         100   2.21µs   2.83µs   339766.        0B     68.0</span></span>
-<span id="cb3-63"><a href="#cb3-63" tabindex="-1"></a><span class="co">#&gt; 16 worst               10         100   2.87µs   3.36µs   282309.        0B     56.5</span></span>
-<span id="cb3-64"><a href="#cb3-64" tabindex="-1"></a><span class="co">#&gt; 17 best                50         100   2.38µs   2.87µs   333758.        0B     33.4</span></span>
-<span id="cb3-65"><a href="#cb3-65" tabindex="-1"></a><span class="co">#&gt; 18 worst               50         100   5.29µs   6.07µs   161379.        0B     32.3</span></span>
-<span id="cb3-66"><a href="#cb3-66" tabindex="-1"></a><span class="co">#&gt; 19 best               100         100   2.38µs   2.91µs   324539.        0B     64.9</span></span>
-<span id="cb3-67"><a href="#cb3-67" tabindex="-1"></a><span class="co">#&gt; 20 worst              100         100   8.28µs   8.98µs   102446.        0B     20.5</span></span></code></pre></div>
+<span id="cb3-48"><a href="#cb3-48" tabindex="-1"></a><span class="co">#&gt;  1 best                 3          15   2.21µs   2.67µs   360330.        0B     72.1</span></span>
+<span id="cb3-49"><a href="#cb3-49" tabindex="-1"></a><span class="co">#&gt;  2 worst                3          15    2.3µs   2.67µs   371419.        0B     74.3</span></span>
+<span id="cb3-50"><a href="#cb3-50" tabindex="-1"></a><span class="co">#&gt;  3 best                 5          15   2.13µs   2.58µs   379495.        0B     75.9</span></span>
+<span id="cb3-51"><a href="#cb3-51" tabindex="-1"></a><span class="co">#&gt;  4 worst                5          15    2.3µs   2.71µs   365989.        0B     73.2</span></span>
+<span id="cb3-52"><a href="#cb3-52" tabindex="-1"></a><span class="co">#&gt;  5 best                10          15   2.13µs   2.54µs   387523.        0B     38.8</span></span>
+<span id="cb3-53"><a href="#cb3-53" tabindex="-1"></a><span class="co">#&gt;  6 worst               10          15   2.34µs   2.79µs   352691.        0B     70.6</span></span>
+<span id="cb3-54"><a href="#cb3-54" tabindex="-1"></a><span class="co">#&gt;  7 best                50          15   2.25µs   2.62µs   374968.        0B     37.5</span></span>
+<span id="cb3-55"><a href="#cb3-55" tabindex="-1"></a><span class="co">#&gt;  8 worst               50          15   3.12µs   3.69µs   269605.        0B     53.9</span></span>
+<span id="cb3-56"><a href="#cb3-56" tabindex="-1"></a><span class="co">#&gt;  9 best               100          15   2.38µs   2.87µs   346044.        0B     69.2</span></span>
+<span id="cb3-57"><a href="#cb3-57" tabindex="-1"></a><span class="co">#&gt; 10 worst              100          15   4.26µs      5µs   199737.        0B     40.0</span></span>
+<span id="cb3-58"><a href="#cb3-58" tabindex="-1"></a><span class="co">#&gt; 11 best                 3         100   2.21µs   2.71µs   367317.        0B     73.5</span></span>
+<span id="cb3-59"><a href="#cb3-59" tabindex="-1"></a><span class="co">#&gt; 12 worst                3         100    2.5µs   2.95µs   333742.        0B     66.8</span></span>
+<span id="cb3-60"><a href="#cb3-60" tabindex="-1"></a><span class="co">#&gt; 13 best                 5         100   2.25µs   2.67µs   372329.        0B     37.2</span></span>
+<span id="cb3-61"><a href="#cb3-61" tabindex="-1"></a><span class="co">#&gt; 14 worst                5         100   2.58µs   3.03µs   328116.        0B     65.6</span></span>
+<span id="cb3-62"><a href="#cb3-62" tabindex="-1"></a><span class="co">#&gt; 15 best                10         100   2.25µs   2.71µs   366131.        0B     73.2</span></span>
+<span id="cb3-63"><a href="#cb3-63" tabindex="-1"></a><span class="co">#&gt; 16 worst               10         100   2.87µs   3.36µs   291619.        0B     58.3</span></span>
+<span id="cb3-64"><a href="#cb3-64" tabindex="-1"></a><span class="co">#&gt; 17 best                50         100   2.34µs   2.75µs   359962.        0B     72.0</span></span>
+<span id="cb3-65"><a href="#cb3-65" tabindex="-1"></a><span class="co">#&gt; 18 worst               50         100   5.17µs   5.66µs   170775.        0B     34.2</span></span>
+<span id="cb3-66"><a href="#cb3-66" tabindex="-1"></a><span class="co">#&gt; 19 best               100         100   2.42µs   2.83µs   344270.        0B     68.9</span></span>
+<span id="cb3-67"><a href="#cb3-67" tabindex="-1"></a><span class="co">#&gt; 20 worst              100         100   8.16µs   8.73µs   110690.        0B     22.1</span></span></code></pre></div>
 <p>And the same benchmark using double-dispatch</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>bench<span class="sc">::</span><span class="fu">press</span>(</span>
 <span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>  <span class="at">num_classes =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">50</span>, <span class="dv">100</span>),</span>
@@ -509,26 +509,26 @@ the overhead is basically negligible.</p>
 <span id="cb4-36"><a href="#cb4-36" tabindex="-1"></a><span class="co">#&gt; # A tibble: 20 × 8</span></span>
 <span id="cb4-37"><a href="#cb4-37" tabindex="-1"></a><span class="co">#&gt;    expression num_classes class_nchar      min   median `itr/sec` mem_alloc `gc/sec`</span></span>
 <span id="cb4-38"><a href="#cb4-38" tabindex="-1"></a><span class="co">#&gt;    &lt;bch:expr&gt;       &lt;dbl&gt;       &lt;dbl&gt; &lt;bch:tm&gt; &lt;bch:tm&gt;     &lt;dbl&gt; &lt;bch:byt&gt;    &lt;dbl&gt;</span></span>
-<span id="cb4-39"><a href="#cb4-39" tabindex="-1"></a><span class="co">#&gt;  1 best                 3          15   3.03µs   3.69µs   257395.        0B     51.5</span></span>
-<span id="cb4-40"><a href="#cb4-40" tabindex="-1"></a><span class="co">#&gt;  2 worst                3          15   3.36µs   4.06µs   233308.        0B     70.0</span></span>
-<span id="cb4-41"><a href="#cb4-41" tabindex="-1"></a><span class="co">#&gt;  3 best                 5          15   3.12µs   3.81µs   249737.        0B     74.9</span></span>
-<span id="cb4-42"><a href="#cb4-42" tabindex="-1"></a><span class="co">#&gt;  4 worst                5          15   3.36µs   4.02µs   240406.        0B     48.1</span></span>
-<span id="cb4-43"><a href="#cb4-43" tabindex="-1"></a><span class="co">#&gt;  5 best                10          15    3.2µs   3.85µs   244318.        0B     73.3</span></span>
-<span id="cb4-44"><a href="#cb4-44" tabindex="-1"></a><span class="co">#&gt;  6 worst               10          15   3.53µs   4.22µs   224484.        0B     67.4</span></span>
-<span id="cb4-45"><a href="#cb4-45" tabindex="-1"></a><span class="co">#&gt;  7 best                50          15   3.36µs   3.98µs   239074.        0B     71.7</span></span>
-<span id="cb4-46"><a href="#cb4-46" tabindex="-1"></a><span class="co">#&gt;  8 worst               50          15   5.17µs   6.07µs   161576.        0B     32.3</span></span>
-<span id="cb4-47"><a href="#cb4-47" tabindex="-1"></a><span class="co">#&gt;  9 best               100          15   3.65µs   4.35µs   224651.        0B     67.4</span></span>
-<span id="cb4-48"><a href="#cb4-48" tabindex="-1"></a><span class="co">#&gt; 10 worst              100          15   7.05µs   8.08µs   124100.        0B     24.8</span></span>
-<span id="cb4-49"><a href="#cb4-49" tabindex="-1"></a><span class="co">#&gt; 11 best                 3         100   3.32µs   3.94µs   245437.        0B     73.7</span></span>
-<span id="cb4-50"><a href="#cb4-50" tabindex="-1"></a><span class="co">#&gt; 12 worst                3         100   3.48µs   4.06µs   245332.        0B     49.1</span></span>
-<span id="cb4-51"><a href="#cb4-51" tabindex="-1"></a><span class="co">#&gt; 13 best                 5         100   3.36µs    3.9µs   256528.        0B     51.3</span></span>
-<span id="cb4-52"><a href="#cb4-52" tabindex="-1"></a><span class="co">#&gt; 14 worst                5         100   3.85µs   4.43µs   207280.        0B     62.2</span></span>
-<span id="cb4-53"><a href="#cb4-53" tabindex="-1"></a><span class="co">#&gt; 15 best                10         100   3.12µs   3.77µs   251849.        0B     50.4</span></span>
-<span id="cb4-54"><a href="#cb4-54" tabindex="-1"></a><span class="co">#&gt; 16 worst               10         100    4.3µs   4.71µs   201257.        0B     60.4</span></span>
-<span id="cb4-55"><a href="#cb4-55" tabindex="-1"></a><span class="co">#&gt; 17 best                50         100   3.32µs   3.77µs   250217.        0B     75.1</span></span>
-<span id="cb4-56"><a href="#cb4-56" tabindex="-1"></a><span class="co">#&gt; 18 worst               50         100   9.47µs   9.96µs    94092.        0B     18.8</span></span>
-<span id="cb4-57"><a href="#cb4-57" tabindex="-1"></a><span class="co">#&gt; 19 best               100         100   3.65µs    4.1µs   234979.        0B     47.0</span></span>
-<span id="cb4-58"><a href="#cb4-58" tabindex="-1"></a><span class="co">#&gt; 20 worst              100         100  16.52µs  17.18µs    54556.        0B     16.4</span></span></code></pre></div>
+<span id="cb4-39"><a href="#cb4-39" tabindex="-1"></a><span class="co">#&gt;  1 best                 3          15   3.03µs   3.73µs   261956.        0B     78.6</span></span>
+<span id="cb4-40"><a href="#cb4-40" tabindex="-1"></a><span class="co">#&gt;  2 worst                3          15    3.2µs   3.81µs   257584.        0B     77.3</span></span>
+<span id="cb4-41"><a href="#cb4-41" tabindex="-1"></a><span class="co">#&gt;  3 best                 5          15   3.08µs   3.65µs   272591.        0B     54.5</span></span>
+<span id="cb4-42"><a href="#cb4-42" tabindex="-1"></a><span class="co">#&gt;  4 worst                5          15   3.28µs   3.85µs   258318.        0B     77.5</span></span>
+<span id="cb4-43"><a href="#cb4-43" tabindex="-1"></a><span class="co">#&gt;  5 best                10          15   3.08µs   3.61µs   275252.        0B     82.6</span></span>
+<span id="cb4-44"><a href="#cb4-44" tabindex="-1"></a><span class="co">#&gt;  6 worst               10          15   3.53µs    4.1µs   244632.        0B     48.9</span></span>
+<span id="cb4-45"><a href="#cb4-45" tabindex="-1"></a><span class="co">#&gt;  7 best                50          15   3.32µs   3.85µs   258635.        0B     51.7</span></span>
+<span id="cb4-46"><a href="#cb4-46" tabindex="-1"></a><span class="co">#&gt;  8 worst               50          15   4.84µs   5.62µs   176221.        0B     52.9</span></span>
+<span id="cb4-47"><a href="#cb4-47" tabindex="-1"></a><span class="co">#&gt;  9 best               100          15   3.53µs    4.1µs   244075.        0B     48.8</span></span>
+<span id="cb4-48"><a href="#cb4-48" tabindex="-1"></a><span class="co">#&gt; 10 worst              100          15   6.97µs   7.95µs   126470.        0B     38.0</span></span>
+<span id="cb4-49"><a href="#cb4-49" tabindex="-1"></a><span class="co">#&gt; 11 best                 3         100   3.24µs   3.81µs   259017.        0B     77.7</span></span>
+<span id="cb4-50"><a href="#cb4-50" tabindex="-1"></a><span class="co">#&gt; 12 worst                3         100   3.53µs   4.06µs   245685.        0B     49.1</span></span>
+<span id="cb4-51"><a href="#cb4-51" tabindex="-1"></a><span class="co">#&gt; 13 best                 5         100   3.08µs   3.57µs   280274.        0B     84.1</span></span>
+<span id="cb4-52"><a href="#cb4-52" tabindex="-1"></a><span class="co">#&gt; 14 worst                5         100   3.69µs   4.26µs   235474.        0B     47.1</span></span>
+<span id="cb4-53"><a href="#cb4-53" tabindex="-1"></a><span class="co">#&gt; 15 best                10         100   3.24µs   3.81µs   262446.        0B     78.8</span></span>
+<span id="cb4-54"><a href="#cb4-54" tabindex="-1"></a><span class="co">#&gt; 16 worst               10         100   4.22µs   4.84µs   208191.        0B     41.6</span></span>
+<span id="cb4-55"><a href="#cb4-55" tabindex="-1"></a><span class="co">#&gt; 17 best                50         100   3.48µs   4.06µs   249388.        0B     49.9</span></span>
+<span id="cb4-56"><a href="#cb4-56" tabindex="-1"></a><span class="co">#&gt; 18 worst               50         100   9.02µs   9.43µs   102569.        0B     30.8</span></span>
+<span id="cb4-57"><a href="#cb4-57" tabindex="-1"></a><span class="co">#&gt; 19 best               100         100   3.65µs   4.22µs   236818.        0B     71.1</span></span>
+<span id="cb4-58"><a href="#cb4-58" tabindex="-1"></a><span class="co">#&gt; 20 worst              100         100  15.58µs  16.11µs    60081.        0B     12.0</span></span></code></pre></div>
 
 
 
